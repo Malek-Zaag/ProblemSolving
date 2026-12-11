@@ -3,19 +3,16 @@
 #
 # [125] Valid Palindrome
 #
-import string  
 # @lc code=start
+import string 
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        if len(s) ==0 or len(s) == 1  : return True
-        s=[i.lower() for i in s if i in string.ascii_lowercase or i in string.ascii_uppercase or i in string.digits]    
-        print("".join(s))
-        reversed=s[::-1]
-        print("".join(reversed))
-        if "".join(reversed) == "".join(s):
-            return True
-        else : return False
-        
+        s = "".join([i for i in s if i in string.ascii_letters or i in string.digits]).lower()
+        return s == s[::-1]      
         
 # @lc code=end
 
+sol = Solution()
+print(sol.isPalindrome("A man, a plan, a canal: Panama"))
+print(sol.isPalindrome("race a car"))
+print(sol.isPalindrome(" "))
