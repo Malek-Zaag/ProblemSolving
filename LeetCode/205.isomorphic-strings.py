@@ -7,18 +7,22 @@
 # @lc code=start
 class Solution:
     def isIsomorphic(self, s: str, t: str) -> bool:
-        m1 = {}
-        m2 = {}
-        n =len(s)
-        for i in range(n):
-            if s[i] not in m1:
-                m1[s[i]] = i
-            if t[i] not in m2:
-                m2[t[i]] = i
-            if m1[s[i]] != m2[t[i]]:
-                return False
+        n,m = len(s),len(t)
+        a={}
+        b={}
+        for i,j in zip(s,t):
+            if i in a: 
+                if a[i] == j:
+                    continue
+                else : 
+                    return False
+            else: a[i] = j
         return True
         
         
 # @lc code=end
 
+sol = Solution()
+print(sol.isIsomorphic("egg","add"))
+print(sol.isIsomorphic("f11","b23"))
+print(sol.isIsomorphic("paper","title"))
