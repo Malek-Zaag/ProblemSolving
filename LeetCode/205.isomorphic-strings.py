@@ -8,15 +8,21 @@
 class Solution:
     def isIsomorphic(self, s: str, t: str) -> bool:
         n,m = len(s),len(t)
-        a={}
-        b={}
+        a,b={},{}
         for i,j in zip(s,t):
+            print(i,j)
             if i in a: 
                 if a[i] == j:
                     continue
                 else : 
                     return False
-            else: a[i] = j
+            elif j in b:
+                if b[j] == i:
+                    continue
+                else: return False
+            else: 
+                a[i] = j
+                b[j] = i
         return True
         
         
